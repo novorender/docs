@@ -1,7 +1,8 @@
 // eslint-disable-next-line @typescript-eslint/no-var-requires, no-undef
 const fs = require("fs");
 
-const source = fs.readFileSync("@novorender/dist/novorender-api.js", {
+// eslint-disable-next-line no-undef
+const source = fs.readFileSync(require.resolve("@novorender/api"), {
     encoding: "utf-8",
 });
 const match = /export {\n([^}]*)};/g.exec(source);

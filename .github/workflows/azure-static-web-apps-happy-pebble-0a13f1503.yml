@@ -15,13 +15,6 @@ jobs:
     name: Build and Deploy Job
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true
-          token: ${{ secrets.DOCS_CICD }}
-      - name: Configure npm
-        run: |
-          echo "@novorender:registry=https://npm.pkg.github.com" >> .npmrc
-          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> .npmrc
       - name: Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
