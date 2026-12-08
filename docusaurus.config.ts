@@ -1,6 +1,5 @@
 import { themes as prismThemes } from "prism-react-renderer";
 import { webpackPlugin } from "./webpack.plugin";
-import { execSync } from "child_process";
 import npm2yarn from "@docusaurus/remark-plugin-npm2yarn";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
@@ -227,13 +226,14 @@ const config: Config = {
                     custom_edit_url: "",
                 },
                 /** TypeDoc Options */
-                entryPoints: ["@novorender/src/web_app/index.ts"],
+                entryPoints: ["type-definitions/web-api.ts"],
                 router: "member-custom",
                 out: "docs/web_api/api_reference",
                 logLevel: "Error",
-                tsconfig: "@novorender/tsconfig.json",
+                tsconfig: "type-definitions/tsconfig.json",
                 readme: "none",
-                disableSources: false,
+                disableSources: true,
+                sanitizeComments: true,
                 excludeInternal: true,
                 excludePrivate: true,
                 hideBreadcrumbs: false,
@@ -248,11 +248,6 @@ const config: Config = {
                     includeCategories: true,
                     includeGroups: true,
                 },
-                gitRevision: (() => {
-                    return execSync("cd @novorender && git rev-parse HEAD")
-                        .toString()
-                        .trim();
-                })(),
                 plugin: [
                     "typedoc-plugin-frontmatter",
                     "./type-definitions/typedoc-ignore-call-signatures.mjs",

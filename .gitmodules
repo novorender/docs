@@ -1,3 +1,0 @@
-[submodule "@novorender"]
-	path = @novorender
-	url = git@github.com:novorender/novorender-api.git

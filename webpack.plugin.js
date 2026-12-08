@@ -3,6 +3,18 @@
 const { ProvidePlugin, DefinePlugin } = require("webpack");
 // eslint-disable-next-line no-undef
 const CopyPlugin = require("copy-webpack-plugin");
+// eslint-disable-next-line no-undef
+const path = require("path");
+
+// The package's `exports` map doesn't expose `./package.json`.
+const webApiPackage = require(
+    // eslint-disable-next-line no-undef
+    path.join(path.dirname(require.resolve("@novorender/api")), "../package.json")
+);
+// The web API switched from `typescript` to `@typescript/native-preview` (tsgo).
+const webApiTypescriptVersion =
+    webApiPackage.devDependencies["typescript"] ??
+    webApiPackage.devDependencies["@typescript/native-preview"];
 
 const webpackPlugin = (context, options) => {
     return {
@@ -20,14 +32,9 @@ const webpackPlugin = (context, options) => {
                 plugins: [
                     new DefinePlugin({
                         "process.env.DEBUG": "runtime_process_env.DEBUG",
-                        // eslint-disable-next-line no-undef
-                        WEB_API_VERSION: JSON.stringify(
-                            require("./@novorender/package.json").version
-                        ),
-                        // eslint-disable-next-line no-undef
+                        WEB_API_VERSION: JSON.stringify(webApiPackage.version),
                         WEB_API_TYPESCRIPT_VERSION: JSON.stringify(
-                            require("./@novorender/package.json")
-                                .devDependencies["typescript"]
+                            webApiTypescriptVersion
                         ),
                     }),
                     new ProvidePlugin({
