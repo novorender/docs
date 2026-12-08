@@ -16,8 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true
-          token: ${{ secrets.DOCS_CICD }}
+          persist-credentials: false
+      - name: Check out the api submodule
+        env:
+          CICD: ${{ secrets.CICD }}
+        run: git -c url."https://x-access-token:${CICD}@github.com/".insteadOf="git@github.com:" submodule update --init
       - name: Configure npm
         run: |
           echo "@novorender:registry=https://npm.pkg.github.com" >> .npmrc
