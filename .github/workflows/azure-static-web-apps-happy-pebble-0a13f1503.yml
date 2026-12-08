@@ -19,8 +19,8 @@ jobs:
           persist-credentials: false
       - name: Check out the api submodule
         env:
-          DOCS_CICD: ${{ secrets.DOCS_CICD }}
-        run: git -c url."https://x-access-token:${DOCS_CICD}@github.com/".insteadOf="git@github.com:" submodule update --init
+          CICD: ${{ secrets.CICD }}
+        run: git -c url."https://x-access-token:${CICD}@github.com/".insteadOf="git@github.com:" submodule update --init
       - name: Configure npm
         run: |
           echo "@novorender:registry=https://npm.pkg.github.com" >> .npmrc
